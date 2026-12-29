@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Assistant</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Code Assistant</h1>
+    <p id="repo"></p>
+    <p id="privacy" role="status"></p>
+  </header>
+  <main>
+    <nav role="tablist" aria-label="Views">
+      <button role="tab" id="tab-ask" aria-controls="ask" aria-selected="true">Ask</button>
+      <button role="tab" id="tab-suggest" aria-controls="suggest" aria-selected="false">Suggest a change</button>
+      <button role="tab" id="tab-settings" aria-controls="settings" aria-selected="false">Settings</button>
+    </nav>
+    <p id="message" role="alert" hidden></p>
+
+    <section role="tabpanel" id="ask" aria-labelledby="tab-ask">
+      <form id="ask-form">
+        <label for="question">Question about this code</label>
+        <textarea id="question" rows="3" maxlength="4000" required></textarea>
+        <button class="primary">Ask</button>
+      </form>
+      <div id="answer" aria-live="polite"></div>
+    </section>
+
+    <section role="tabpanel" id="suggest" aria-labelledby="tab-suggest" hidden>
+      <form id="design-form">
+        <label for="request">What should change?</label>
+        <textarea id="request" rows="3" maxlength="4000" required></textarea>
+        <label for="url">Page to look at <span class="hint">optional, for design changes to a running app</span></label>
+        <input id="url" type="url" placeholder="http://localhost:3000">
+        <button class="primary">Propose a design</button>
+      </form>
+      <div id="design" aria-live="polite"></div>
+      <div id="patch" aria-live="polite"></div>
+    </section>
+
+    <section role="tabpanel" id="settings" aria-labelledby="tab-settings" hidden>
+      <form id="settings-form">
+        <fieldset>
+          <legend>Where the model runs</legend>
+          <label class="choice"><input type="radio" name="provider" value="gemini"> Gemini <span class="hint">your code is sent to Google when needed</span></label>
+          <label class="choice"><input type="radio" name="provider" value="ollama"> Local with Ollama <span class="hint">code stays on this computer</span></label>
+        </fieldset>
+        <label for="geminiModel">Gemini model</label><input id="geminiModel" name="geminiModel" required>
+        <label for="ollamaModel">Ollama model</label><input id="ollamaModel" name="ollamaModel" required>
+        <label for="ollamaUrl">Ollama address</label><input id="ollamaUrl" name="ollamaUrl" type="url" required>
+        <label class="choice"><input type="checkbox" name="useEmbeddings"> Also search by meaning <span class="hint">uses an embedding model. With Gemini, this sends all indexed code to Google once</span></label>
+        <button class="primary">Save settings</button>
+      </form>
+      <button id="reindex">Update index</button>
+      <p id="stats"></p>
+    </section>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

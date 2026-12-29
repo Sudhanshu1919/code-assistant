@@ -1,0 +1,157 @@
+{
+ "repository": "https://github.com/psf/requests",
+ "tag": "v2.32.3",
+ "commit": "0e322af87745eff34caffe4df68456ebc20d9068",
+ "questions": [
+  {
+   "question": "How are cookies from a response saved back into the session?",
+   "file": "src/requests/cookies.py",
+   "symbol": "extract_cookies_to_jar"
+  },
+  {
+   "question": "Where is the maximum number of redirects enforced?",
+   "file": "src/requests/sessions.py",
+   "symbol": "resolve_redirects"
+  },
+  {
+   "question": "How does the library decide whether to strip the Authorization header on a redirect?",
+   "file": "src/requests/sessions.py",
+   "symbol": "should_strip_auth"
+  },
+  {
+   "question": "What builds the digest authentication header?",
+   "file": "src/requests/auth.py",
+   "symbol": "build_digest_header"
+  },
+  {
+   "question": "How is a multipart file upload body encoded?",
+   "file": "src/requests/models.py",
+   "symbol": "_encode_files"
+  },
+  {
+   "question": "Where are proxies chosen for a URL?",
+   "file": "src/requests/utils.py",
+   "symbol": "select_proxy"
+  },
+  {
+   "question": "How does it check NO_PROXY rules?",
+   "file": "src/requests/utils.py",
+   "symbol": "should_bypass_proxies"
+  },
+  {
+   "question": "Where is the TLS certificate verification configured on a connection?",
+   "file": "src/requests/adapters.py",
+   "symbol": "cert_verify"
+  },
+  {
+   "question": "What turns an HTTP error status into an exception?",
+   "file": "src/requests/models.py",
+   "symbol": "raise_for_status"
+  },
+  {
+   "question": "How is the response encoding guessed from headers?",
+   "file": "src/requests/utils.py",
+   "symbol": "get_encoding_from_headers"
+  },
+  {
+   "question": "Where are connection pools created?",
+   "file": "src/requests/adapters.py",
+   "symbol": "init_poolmanager"
+  },
+  {
+   "question": "How are session settings merged with request settings?",
+   "file": "src/requests/sessions.py",
+   "symbol": "merge_setting"
+  },
+  {
+   "question": "How are credentials read from a netrc file?",
+   "file": "src/requests/utils.py",
+   "symbol": "get_netrc_auth"
+  },
+  {
+   "question": "What makes header lookups case-insensitive?",
+   "file": "src/requests/structures.py",
+   "symbol": "CaseInsensitiveDict"
+  },
+  {
+   "question": "How does streaming a response line by line work?",
+   "file": "src/requests/models.py",
+   "symbol": "iter_lines"
+  },
+  {
+   "question": "Where is the Content-Length header set for a request?",
+   "file": "src/requests/models.py",
+   "symbol": "prepare_content_length"
+  },
+  {
+   "question": "How is the URL validated and prepared before sending?",
+   "file": "src/requests/models.py",
+   "symbol": "prepare_url"
+  },
+  {
+   "question": "Which code finds the adapter for a URL prefix?",
+   "file": "src/requests/sessions.py",
+   "symbol": "get_adapter"
+  },
+  {
+   "question": "How are hooks called with response data?",
+   "file": "src/requests/hooks.py",
+   "symbol": "dispatch_hook"
+  },
+  {
+   "question": "Where is the default User-Agent string made?",
+   "file": "src/requests/utils.py",
+   "symbol": "default_user_agent"
+  },
+  {
+   "question": "How is invalid JSON in a response reported?",
+   "file": "src/requests/models.py",
+   "symbol": "json"
+  },
+  {
+   "question": "What does the library do on a 401 response with digest auth?",
+   "file": "src/requests/auth.py",
+   "symbol": "handle_401"
+  },
+  {
+   "question": "How is the HTTP method changed after a 303 redirect?",
+   "file": "src/requests/sessions.py",
+   "symbol": "rebuild_method"
+  },
+  {
+   "question": "Where is a header value checked for illegal characters?",
+   "file": "src/requests/utils.py",
+   "symbol": "check_header_validity"
+  },
+  {
+   "question": "How does it connect to PostgreSQL?",
+   "file": null,
+   "symbol": null
+  },
+  {
+   "question": "Where is the GraphQL schema defined?",
+   "file": null,
+   "symbol": null
+  },
+  {
+   "question": "How are HTTP/3 QUIC streams multiplexed?",
+   "file": null,
+   "symbol": null
+  },
+  {
+   "question": "Which function sends email notifications?",
+   "file": null,
+   "symbol": null
+  },
+  {
+   "question": "How does the machine learning model get trained?",
+   "file": null,
+   "symbol": null
+  },
+  {
+   "question": "Where is the Kubernetes deployment configured?",
+   "file": null,
+   "symbol": null
+  }
+ ]
+}
